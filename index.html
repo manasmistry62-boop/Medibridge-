@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MediBridge</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app-shell">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+
+            <div class="brand-icon">+</div>
+
+            <div>
+                <div class="brand-name">
+                    MediBridge
+                </div>
+
+                <div class="brand-subtitle">
+                    Medication Companion
+                </div>
+            </div>
+
+        </div>
+
+
+        <nav class="nav">
+
+            <button
+                class="nav-item active"
+                data-page="dashboard"
+            >
+                🏠
+                <span>Dashboard</span>
+            </button>
+
+            <button
+                class="nav-item"
+                data-page="schedule"
+            >
+                🕐
+                <span>Schedule</span>
+            </button>
+
+            <button
+                class="nav-item"
+                data-page="prescriptions"
+            >
+                📋
+                <span>Prescriptions</span>
+            </button>
+
+            <button
+                class="nav-item"
+                data-page="history"
+            >
+                ✓
+                <span>History</span>
+            </button>
+
+        </nav>
+
+
+        <button
+            class="nav-item settings-item"
+            data-page="settings"
+        >
+            ⚙
+            <span>Settings</span>
+        </button>
+
+    </aside>
+
+
+
+    <!-- MAIN -->
+
+    <main class="main">
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+            <div>
+
+                <h1 id="page-title">
+                    Loading...
+                </h1>
+
+                <p class="muted">
+                    Stay on track with your medications.
+                </p>
+
+            </div>
+
+
+            <div class="profile">
+
+                <div class="avatar">
+                    M
+                </div>
+
+                <div>
+                    <strong>Patient</strong>
+
+                    <small>
+                        My account
+                    </small>
+                </div>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- =====================================================
+             DASHBOARD
+        ====================================================== -->
+
+        <section
+            id="page-dashboard"
+            class="page active-page"
+        >
+
+            <div class="hero">
+
+                <div>
+
+                    <span class="eyebrow">
+                        TODAY'S MEDICATIONS
+                    </span>
+
+                    <h2>
+                        Stay on track with
+                        <span>your medicines.</span>
+                    </h2>
+
+                    <p>
+                        Never miss an important dose.
+                        MediBridge keeps your medication
+                        schedule organized and easy to follow.
+                    </p>
+
+                </div>
+
+
+                <div class="hero-pill">
+                    💊
+                </div>
+
+            </div>
+
+
+            <!-- STATS -->
+
+            <div class="stats">
+
+                <div class="stat-card">
+
+                    <div class="stat-icon blue">
+                        💊
+                    </div>
+
+                    <div>
+                        <small>Total doses</small>
+
+                        <strong id="total-doses">
+                            0
+                        </strong>
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon green">
+                        ✓
+                    </div>
+
+                    <div>
+                        <small>Taken</small>
+
+                        <strong id="taken-doses">
+                            0
+                        </strong>
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon orange">
+                        ◷
+                    </div>
+
+                    <div>
+                        <small>Upcoming</small>
+
+                        <strong id="upcoming-doses">
+                            0
+                        </strong>
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon red">
+                        !
+                    </div>
+
+                    <div>
+                        <small>Missed</small>
+
+                        <strong id="missed-doses">
+                            0
+                        </strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="section-heading">
+
+                <div>
+
+                    <span class="eyebrow">
+                        MEDICATION PLAN
+                    </span>
+
+                    <h2>
+                        Today's schedule
+                    </h2>
+
+                </div>
+
+
+                <button
+                    class="outline-btn"
+                    id="refresh-btn"
+                >
+                    ↻ Refresh
+                </button>
+
+            </div>
+
+
+            <div
+                id="schedule-list"
+                class="schedule-list"
+            >
+
+                <div class="empty-state">
+                    Loading schedules...
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================================
+             SCHEDULE
+        ====================================================== -->
+
+        <section
+            id="page-schedule"
+            class="page"
+        >
+
+            <div class="section-heading">
+
+                <div>
+
+                    <span class="eyebrow">
+                        MEDICATION PLAN
+                    </span>
+
+                    <h2>
+                        Schedule
+                    </h2>
+
+                </div>
+
+
+                <button
+                    class="outline-btn"
+                    id="schedule-refresh-btn"
+                >
+                    ↻ Refresh
+                </button>
+
+            </div>
+
+
+            <div
+                id="schedule-page-list"
+                class="schedule-list"
+            ></div>
+
+        </section>
+
+
+
+        <!-- =====================================================
+             PRESCRIPTIONS
+        ====================================================== -->
+
+        <section
+            id="page-prescriptions"
+            class="page"
+        >
+
+            <div class="section-heading">
+
+                <div>
+
+                    <span class="eyebrow">
+                        PRESCRIPTION
+                    </span>
+
+                    <h2>
+                        Prescription
+                    </h2>
+
+                    <p class="muted">
+                        Upload your prescription and review
+                        medicines detected by MediBridge.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- UPLOAD -->
+
+            <div class="upload-card">
+
+                <div class="upload-icon">
+                    💊
+                </div>
+
+                <h2>
+                    Upload Prescription
+                </h2>
+
+                <p>
+                    Upload a JPG, PNG or WEBP image
+                    of your prescription.
+                </p>
+
+
+                <input
+                    id="prescription-file"
+                    type="file"
+                    accept="image/jpeg,image/png,image/webp"
+                    hidden
+                >
+
+
+                <button
+                    id="choose-prescription-btn"
+                    class="primary-btn"
+                    type="button"
+                >
+                    Choose Prescription
+                </button>
+
+
+                <div
+                    id="selected-file"
+                    class="selected-file"
+                ></div>
+
+
+                <button
+                    id="scan-prescription-btn"
+                    class="scan-btn"
+                    type="button"
+                    disabled
+                >
+                    🔍 Scan Prescription
+                </button>
+
+            </div>
+
+
+
+            <!-- LOADING -->
+
+            <div
+                id="ocr-loading"
+                class="loading-card hidden"
+            >
+
+                <div class="spinner"></div>
+
+                <h3>
+                    Scanning prescription...
+                </h3>
+
+                <p class="muted">
+                    MediBridge is reading the prescription.
+                </p>
+
+            </div>
+
+
+
+            <!-- RESULT -->
+
+            <div
+                id="prescription-result"
+                class="result hidden"
+            >
+
+                <div class="result-header">
+
+                    <div>
+
+                        <span class="eyebrow">
+                            OCR RESULT
+                        </span>
+
+                        <h2>
+                            Review Prescription
+                        </h2>
+
+                        <p class="muted">
+                            Review the extracted medicines before
+                            creating the schedule.
+                        </p>
+
+                    </div>
+
+
+                    <span class="review-badge">
+                        REVIEW REQUIRED
+                    </span>
+
+                </div>
+
+
+
+                <!-- DETECTED MEDICINES -->
+
+                <div class="review-card">
+
+                    <h3>
+                        Detected Medicines
+                    </h3>
+
+
+                    <div id="medicine-list"></div>
+
+
+                    <div
+                        id="no-medicines"
+                        class="no-medicines hidden"
+                    >
+
+                        <div class="warning-icon">
+                            ⚠️
+                        </div>
+
+                        <h3>
+                            No medicine detected confidently
+                        </h3>
+
+                        <p>
+                            Add the medicine manually below.
+                        </p>
+
+                    </div>
+
+
+                    <!-- CONFIRM -->
+
+                    <div class="confirm-section">
+
+                        <button
+                            id="confirm-prescription-btn"
+                            class="primary-btn"
+                            type="button"
+                        >
+                            ✓ Confirm Prescription
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- ADD / CORRECT -->
+
+                <div class="review-card">
+
+                    <h3>
+                        Add / Correct Medicine
+                    </h3>
+
+
+                    <div class="form-grid">
+
+                        <label>
+                            Medicine Name
+
+                            <input
+                                id="medicine-name"
+                                placeholder="e.g. Paracetamol"
+                            >
+                        </label>
+
+
+                        <label>
+                            Strength
+
+                            <input
+                                id="medicine-strength"
+                                placeholder="e.g. 500 mg"
+                            >
+                        </label>
+
+
+                        <label>
+                            Dosage
+
+                            <input
+                                id="medicine-dosage"
+                                placeholder="e.g. 1 tablet"
+                            >
+                        </label>
+
+
+                        <label>
+                            Frequency
+
+                            <select id="medicine-frequency">
+
+                                <option value="">
+                                    Select frequency
+                                </option>
+
+                                <option value="QD">
+                                    Once daily
+                                </option>
+
+                                <option value="BID">
+                                    Twice daily
+                                </option>
+
+                                <option value="TID">
+                                    Three times daily
+                                </option>
+
+                                <option value="Q6H">
+                                    Every 6 hours
+                                </option>
+
+                                <option value="Q8H">
+                                    Every 8 hours
+                                </option>
+
+                                <option value="Q12H">
+                                    Every 12 hours
+                                </option>
+
+                                <option value="Q24H">
+                                    Every 24 hours
+                                </option>
+
+                            </select>
+
+                        </label>
+
+
+                        <label class="full">
+
+                            Instructions
+
+                            <input
+                                id="medicine-instructions"
+                                placeholder="e.g. After food"
+                            >
+
+                        </label>
+
+                    </div>
+
+
+                    <button
+                        id="add-medicine-btn"
+                        class="secondary-btn"
+                        type="button"
+                    >
+                        + Add Medicine
+                    </button>
+
+                </div>
+
+
+
+                <!-- CONFIRM CHECK -->
+
+                <div class="review-card">
+
+                    <label class="confirm-row">
+
+                        <input
+                            id="confirm-prescription"
+                            type="checkbox"
+                        >
+
+                        <span>
+                            I have reviewed the medicine details
+                            and confirm they are correct.
+                        </span>
+
+                    </label>
+
+                </div>
+
+
+
+                <!-- RAW OCR -->
+
+                <details class="ocr-text">
+
+                    <summary>
+                        View raw OCR text
+                    </summary>
+
+                    <pre id="raw-ocr-text"></pre>
+
+                </details>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =====================================================
+             HISTORY
+        ====================================================== -->
+
+        <section
+            id="page-history"
+            class="page"
+        >
+
+            <div class="section-heading">
+
+                <div>
+
+                    <span class="eyebrow">
+                        ADHERENCE
+                    </span>
+
+                    <h2>
+                        History
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+            <div class="empty-state">
+                No history data available yet.
+            </div>
+
+        </section>
+
+
+
+        <!-- SETTINGS -->
+
+        <section
+            id="page-settings"
+            class="page"
+        >
+
+            <div class="section-heading">
+
+                <div>
+
+                    <span class="eyebrow">
+                        ACCOUNT
+                    </span>
+
+                    <h2>
+                        Settings
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+            <div class="review-card">
+
+                <h3>
+                    MediBridge
+                </h3>
+
+                <p class="muted">
+                    Medication companion and adherence assistant.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+
+<!-- TOAST -->
+
+<div
+    id="toast"
+    class="toast hidden"
+></div>
+
+
+<script src="app.js"></script>
+
+</body>
+</html>

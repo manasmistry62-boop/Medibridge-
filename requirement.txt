@@ -1,0 +1,14 @@
+fastapi
+uvicorn[standard]
+python-multipart
+sqlalchemy
+psycopg2-binary
+python-dotenv
+pydantic
+celery
+redis
+opencv-python
+paddleocr
+paddlepaddle
+py-vapid
+cryptography
